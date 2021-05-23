@@ -4,6 +4,11 @@ Regex prefixed commands are a way to automate command parsing, if all you need i
 
 **Be aware that variable length strings are a common way of making these commands not work, depending on how many there are and where they are placed in your parameters**
 
+**Be aware of the ordering of your functions**, the implementation looks at each Executable method and tries to match the pattern against the arguments, if it works, it gets executed, if it doesn't, it goes to the next one.
+
+If a command invocation does not call the correct function during testing, you can enable debug logs to print the order in which the executables are loaded.
+
+Changing the order of the methods at a source code level is not reliable, **to fix this, specify the `order` value in the Executable annotation on each method**
 
 ## A few keywords
 
