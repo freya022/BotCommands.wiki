@@ -44,3 +44,30 @@ public class SlashPing extends SlashCommand {
 	}
 }
 ```
+
+Example with choices:
+```java
+package com.freya02.bot.commands;
+
+import com.freya02.botcommands.slash.SlashCommand;
+import com.freya02.botcommands.slash.annotations.Choice;
+import com.freya02.botcommands.slash.annotations.Choices;
+import com.freya02.botcommands.slash.annotations.JdaSlashCommand;
+import com.freya02.botcommands.slash.annotations.Option;
+import net.dv8tion.jda.api.events.interaction.SlashCommandEvent;
+
+public class SayCommand extends SlashCommand {
+	@JdaSlashCommand(
+			//This command is guild-only by default
+			name = "say",
+			description = "Says what you type"
+	)
+	public void say(SlashCommandEvent event,
+	                @Option(name = "text", description = "What you want to say") @Choices({
+			                @Choice(name = "Hi", value = "Greetings, comrad"),
+			                @Choice(name = "Hello", value = "Oy")
+	                }) String text) { //Only choices here are "Hi" and "Hello" and respectively gets translated to their values
+		//Your code here
+	}
+}
+```
