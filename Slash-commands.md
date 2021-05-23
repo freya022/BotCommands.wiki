@@ -1,0 +1,18 @@
+# Writing slash commands
+
+Slash commands are the new way of defining commands, even though Discord provides limitations about them, we do have some advantages such as auto completion and easier parsing - things that regular commands can't do, unless you use a argument style like `-option=value`
+
+## A few keywords
+
+* [@Choices](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/annotations/Choices.java) - An array of [Choice](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/annotations/Choice.java), only available for `String` and `long` parameters, they are forced upon users to choose from.
+* [@Option](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/annotations/Option.java) - Allows you to set the parameter name and description, by default the name is the parameter name (of the method) and description is `No description`
+* [@JdaSlashCommand](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/annotations/JdaSlashCommand.java) - Annotation for methods which marks slash commands
+
+## Making a slash command
+
+A slash command is similar to a regex prefixed command - You extend [SlashCommand](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/SlashCommand.java) on your class and use [@JdaSlashCommand](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/annotations/JdaSlashCommand.java) on every method you want to be a slash command
+
+Your method has to:
+* Be public
+* Have [SlashEvent](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/SlashEvent.java) or [GuildSlashEvent](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/GuildSlashEvent.java) (for guild-only slash commands) as first parameter
+* Be annotated [@JdaSlashCommand](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/annotations/JdaSlashCommand.java)
