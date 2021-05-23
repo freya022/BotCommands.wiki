@@ -9,6 +9,8 @@ Once you have setup the framework, and decided where your command package is, yo
 * CommandEvent - The event object received when a command is used, it extends GuildMessageReceivedEvent and provides more functions to help parsing the command arguments
   * #hasNext(Class<T>), #peekArgument(Class<T>) and #nextArgument(Class<T>) accepts classes such as strings and mentionables (user/member/text channel/role)
   * #resolveNext(Class<?>...) tries to resolve mentionables either from the full mention or from just a given ID, throwing an exception if it is not resolvable
+* @Hidden - Hides a command from help content and from being used by non-owners
+* @RequireOwner - Makes a command usable only by bot (co)owners
 
 ## Making a prefixed command
 To make a valid prefixed command, you need to extend Command - which also gives you a constructor with a BContext parameter, and annotate your class with [@JdaCommand](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/prefixed/annotation/JdaCommand.java)
