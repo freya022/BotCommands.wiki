@@ -17,6 +17,8 @@ Your method has to:
 * Have [SlashEvent](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/SlashEvent.java) or [GuildSlashEvent](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/GuildSlashEvent.java) (for guild-only slash commands) as first parameter
 * Be annotated [@JdaSlashCommand](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/annotations/JdaSlashCommand.java)
 
+*Please note that message sent with the interaction hook are ephemeral by default*
+
 Example:
 ```java
 package com.freya02.bot.commands;
@@ -33,7 +35,7 @@ public class SlashPing extends SlashCommand {
 	)
 	public void say(SlashEvent event) {
 		long sent = System.nanoTime();
-		event.getHook().setEphemeral(false).sendMessage("Pong !").queue(x -> {
+		event.getHook().sendMessage("Pong !").queue(x -> {
 			long received = System.nanoTime();
 
 			long pingNs = (received - sent) / 2;
