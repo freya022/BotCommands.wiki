@@ -16,3 +16,31 @@ Your method has to:
 * Be public
 * Have [SlashEvent](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/SlashEvent.java) or [GuildSlashEvent](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/GuildSlashEvent.java) (for guild-only slash commands) as first parameter
 * Be annotated [@JdaSlashCommand](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/annotations/JdaSlashCommand.java)
+
+Example:
+```java
+package com.freya02.bot.commands;
+
+import com.freya02.botcommands.slash.SlashCommand;
+import com.freya02.botcommands.slash.SlashEvent;
+import com.freya02.botcommands.slash.annotations.JdaSlashCommand;
+
+public class SlashPing extends SlashCommand {
+	@JdaSlashCommand(
+			name = "ping",
+			description = "Pong !",
+			category = "Misc"
+	)
+	public void say(SlashEvent event) {
+		long sent = System.nanoTime();
+		event.getHook().setEphemeral(false).sendMessage("Pong !").queue(x -> {
+			long received = System.nanoTime();
+
+			long pingNs = (received - sent) / 2;
+			double pingMs = pingNs / 1000000.0;
+
+			event.getHook().editOriginal(String.format("Pong ! in %.2f ms", pingMs)).queue();
+		});
+	}
+}
+```
