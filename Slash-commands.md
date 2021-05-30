@@ -29,11 +29,14 @@ import com.freya02.botcommands.slash.annotations.JdaSlashCommand;
 
 public class SlashPing extends SlashCommand {
 	@JdaSlashCommand(
+			guildOnly = false,
 			name = "ping",
 			description = "Pong !",
 			category = "Misc"
 	)
 	public void say(SlashEvent event) {
+		event.deferReply().queue();
+
 		long sent = System.nanoTime();
 		event.getHook().sendMessage("Pong !").queue(x -> {
 			long received = System.nanoTime();
@@ -52,6 +55,7 @@ Example with choices:
 package com.freya02.bot.commands;
 
 import com.freya02.botcommands.slash.SlashCommand;
+import com.freya02.botcommands.slash.GuildSlashEvent
 import com.freya02.botcommands.slash.annotations.Choice;
 import com.freya02.botcommands.slash.annotations.Choices;
 import com.freya02.botcommands.slash.annotations.JdaSlashCommand;
@@ -64,7 +68,7 @@ public class SayCommand extends SlashCommand {
 			name = "say",
 			description = "Says what you type"
 	)
-	public void say(SlashCommandEvent event,
+	public void say(GuildSlashEvent event,
 	                @Option(name = "text", description = "What you want to say") @Choices({
 			                @Choice(name = "Hi", value = "Greetings, comrad"),
 			                @Choice(name = "Hello", value = "Oy")
