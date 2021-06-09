@@ -19,7 +19,11 @@ Your method has to:
 
 *Please note that message sent with the interaction hook are ephemeral by default*
 
-Example:
+## Adding command privileges
+
+You can add user / role whitelists and blacklists on a per slash command basis, for this you can use a [RegistrationListener](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/RegistrationListener.java) to register them each time a command gets registered
+
+## Examples
 ```java
 package com.freya02.bot.commands;
 
@@ -50,7 +54,7 @@ public class SlashPing extends SlashCommand {
 }
 ```
 
-Example with choices:
+## Example with choices
 ```java
 package com.freya02.bot.commands;
 
