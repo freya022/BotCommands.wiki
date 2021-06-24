@@ -27,29 +27,27 @@ You can add user / role whitelists and blacklists on a per slash command basis, 
 ```java
 package com.freya02.bot.commands;
 
+import com.freya02.botcommands.buttons.ButtonId;
 import com.freya02.botcommands.slash.SlashCommand;
 import com.freya02.botcommands.slash.SlashEvent;
 import com.freya02.botcommands.slash.annotations.JdaSlashCommand;
+import com.freya02.botcommands.utils.EmojiUtils;
+import net.dv8tion.jda.api.interactions.components.Button;
 
 public class SlashPing extends SlashCommand {
 	@JdaSlashCommand(
-			guildOnly = false,
 			name = "ping",
 			description = "Pong !",
 			category = "Misc"
 	)
-	public void say(SlashEvent event) {
+	public void onPing(SlashEvent event) {
 		event.deferReply().queue();
 
-		long sent = System.nanoTime();
-		event.getHook().sendMessage("Pong !").queue(x -> {
-			long received = System.nanoTime();
-
-			long pingNs = (received - sent) / 2;
-			double pingMs = pingNs / 1000000.0;
-
-			event.getHook().editOriginal(String.format("Pong ! in %.2f ms", pingMs)).queue();
-		});
+		final long gatewayPing = event.getJDA().getGatewayPing();
+		event.getJDA().getRestPing()
+				.queue(l -> event.getHook()
+						.sendMessageFormat("Gateway ping: **%d ms**\nRest ping: **%d ms**", gatewayPing, l)
+						.queue());
 	}
 }
 ```
