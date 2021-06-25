@@ -28,6 +28,11 @@ class DateTimeResolver extends ParameterResolver implements SlashParameterResolv
 
 //Register it - Be sure to do it before using CommandsBuilder !
 ParameterResolvers.register(new DateTimeResolver());
+
+//You can now create commands like these
+public void execute(SlashEvent event, LocalDateTime time) {
+	System.out.println("time = " + time);
+}
 ```
 
 ## Limitations
