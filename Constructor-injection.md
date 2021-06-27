@@ -20,7 +20,6 @@ public class SlashCtorInjectionTest extends SlashCommand {
 
 	public SlashCtorInjectionTest(BContext context, Connection connection) {
 		this.context = context;
-		//...
 		this.connection = connection;
 	}
 }
@@ -31,7 +30,7 @@ You can make these types of constructors possible by using either of the two met
 Using an instance supplier:
 ```java
 CommandsBuilder.withPrefix(":", 222046562543468545L)
-	.registerInstanceSupplier(SlashCtorInjectionTest.class, context -> new SlashCtorInjectionTest(context, null))
+	.registerInstanceSupplier(SlashCtorInjectionTest.class, context -> new SlashCtorInjectionTest(context, /* the existing connection */))
 	//other options...
 	.build(jda, "com.freya02.botcommands.test.commands");
 ```
@@ -39,7 +38,7 @@ CommandsBuilder.withPrefix(":", 222046562543468545L)
 Or using a constructor parameter supplier:
 ```java
 CommandsBuilder.withPrefix(":", 222046562543468545L)
-	.registerConstructorParameter(Connection.class, ignored -> null)
+	.registerConstructorParameter(Connection.class, ignored -> /* give the existing connection */)
 	//other options...
 	.build(jda, "com.freya02.botcommands.test.commands");
 ```
