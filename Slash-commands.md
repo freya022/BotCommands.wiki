@@ -33,6 +33,7 @@ import net.dv8tion.jda.api.interactions.components.Button;
 
 public class SlashPing extends SlashCommand {
 	@JdaSlashCommand(
+			guildOnly = false,
 			name = "ping",
 			description = "Pong !",
 			category = "Misc"
