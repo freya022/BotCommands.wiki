@@ -22,7 +22,7 @@ Changing the order of the methods at a source code level is not reliable, **to f
 
 ## Making a regex prefixed command
 
-A regex prefixed command is almost the same as a regular prefixed command - You must extend Command and annotate your class with JdaCommand
+A regex prefixed command is almost the same as a regular prefixed command - You must extend `Command` and annotate your class with `JdaCommand`
 Only difference is, you make the methods yourself.
 
 Your method has to:
@@ -30,7 +30,7 @@ Your method has to:
 * Have [BaseCommandEvent](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/prefixed/BaseCommandEvent.java) as first parameter
 * Be annotated [@Executable](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/prefixed/annotation/Executable.java)
 
-Note that if your command is not resolved, then the default help content will be sent, unless you override #execute(CommandEvent)
+Note that if your command is not resolved, then the default help content will be sent, unless you override `#execute(CommandEvent)`
 
 Example:
 ```java
