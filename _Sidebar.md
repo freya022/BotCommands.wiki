@@ -15,6 +15,7 @@
 * [Class search paths]()
 
 ### Extensions
+* [The Event Waiter]()
 * [Creating parameter resolvers]()
 * [Guild-specific prefixes]()
 * [Slash commands runtime changes]()
