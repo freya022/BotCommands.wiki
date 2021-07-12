@@ -9,6 +9,7 @@
 * [Selection Menus]()
 
 ### Registered classes
+* [Conditional instancing]()
 * [Constructor injection]()
 * [Field injection]()
 * [Instance suppliers]()
