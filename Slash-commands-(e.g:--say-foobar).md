@@ -86,11 +86,11 @@ public class SayCommand extends SlashCommand {
 
 You can specify user / role whitelists and blacklists (using JDA's [CommandPrivilege](https://github.com/DV8FromTheWorld/JDA/blob/development/src/main/java/net/dv8tion/jda/api/interactions/commands/privileges/CommandPrivilege.java)) and which slash commands are available on a per-guild basis by using a [PermissionProvider](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/PermissionProvider.java)
 
-You do need to set the PermissionProvider with CommandsBuilder#setPermissionProvider
+You do need to set the `PermissionProvider` with `CommandsBuilder#setPermissionProvider`
 
 Suppose you have a slash command `info`:
 <details>
-<summary>The /info command</summary>
+<summary>The `/info` command</summary>
 
 ```java
 import com.freya02.botcommands.slash.GuildSlashEvent;
@@ -118,7 +118,7 @@ public class SlashInfo extends SlashCommand {
 
 You then want this command to be disabled by default in every guild (so require a later manual activation by Guild moderators for example):
 <details>
-<summary>The BasicPermissionProvider class</summary>
+<summary>The `BasicPermissionProvider` class</summary>
 
 ```java
 import com.freya02.botcommands.BContext;
@@ -183,7 +183,7 @@ public class BasicPermissionProvider implements PermissionProvider {
 ```
 </details>
 
-You can then simply set the PermissionProvider in CommandsBuilder:
+You can then simply set the `PermissionProvider` in `CommandsBuilder`:
 
 <details>
 <summary>How to set the permission provider</summary>
@@ -199,7 +199,7 @@ CommandsBuilder.withPrefix(...)
 
 ## Updating existing commands on the fly
 
-Lets say a Guild moderator decides to enable the /info command in his Guild, you would need to take your BasicPermissionProvider (from BContext#getPermissionProvider), cast it to your class and then use a method to remove the command from the Guild's blacklist, then finally call BContext#tryUpdateGuildCommands to update the commands and the slash commands local cache
+Lets say a Guild moderator decides to enable the /info command in his Guild, you would need to take your `BasicPermissionProvider` (from `BContext#getPermissionProvider`), cast it to your class and then use a method to remove the command from the Guild's blacklist, then finally call `BContext#tryUpdateGuildCommands` to update the commands and the slash commands local cache
 
 <details>
 <summary>How to enable back the command and update the slash commands list - Using a regular command</summary>
