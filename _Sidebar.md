@@ -1,12 +1,12 @@
-### Components (Buttons / Selection menus)
-* [The Components API]()
-* [Buttons]()
-* [Selection Menus]()
-
 ### Commands
 * [Prefixed commands (e.g: `!say foobar`)]()
 * [Regex prefixed commands]()
 * [Slash commands (e.g: `/say foobar`)]()
+
+### Components (Buttons / Selection menus)
+* [The Components API]()
+* [Buttons]()
+* [Selection Menus]()
 
 ### Registered classes
 * [Constructor injection]()
