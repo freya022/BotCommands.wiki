@@ -4,7 +4,7 @@
 * [Slash commands (e.g: `/say foobar`)](https://github.com/freya022/BotCommands/wiki/Slash-commands-(e.g:--say-foobar))
 
 ### Components (Buttons / Selection menus)
-* [The Components API]()
+* [The Components API](https://github.com/freya022/BotCommands/wiki/The-Components-API)
 * [Buttons](https://github.com/freya022/BotCommands/wiki/Buttons)
 * [Selection Menus]()
 
