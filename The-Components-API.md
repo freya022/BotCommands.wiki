@@ -16,7 +16,7 @@ There are two types of components:
 * Persistent components: These are used when you may need to run a method even after your bot is restarted
 * Lambda components: These are used when you need a command's context (such as captured variables) using lambdas, **however these does not survive bot restarts**
 
-Both types supports attributes such as:
+Both types supports properties such as:
 * One-use-ness (Component is deleted from the component manager when all conditions are met and the linked code is executed)
 * Owner (Component is only usable by a specific user)
 * Timeouts (Component is deleted from the component manager after a period of time)
