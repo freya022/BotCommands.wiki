@@ -21,6 +21,6 @@ public void testButtonListener(ButtonEvent event) {
 }
 ```
 
-## A more complete example
+## More examples
 
 You can see more examples in the [examples directory](https://github.com/freya022/BotCommands/tree/master/examples)
