@@ -21,4 +21,4 @@ public void testSelectionMenuListener(SelectionEvent event) {
 
 ## More examples
 
-You can see more examples in the [examples directory](https://github.com/freya022/BotCommands/tree/master/examples)
+You can see more examples in the [examples directory](https://github.com/freya022/BotCommands/tree/master/examples/src/main/java/com/freya02/bot/componentsbot)
