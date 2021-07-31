@@ -25,7 +25,7 @@ My personal choice for a `logback.xml` is as such:
     <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
             <!-- daily rollover -->
-            <fileNamePattern>logs-%d{yyyy-MM-dd}.log</fileNamePattern>
+            <fileNamePattern>logs/logs-%d{yyyy-MM-dd}.log</fileNamePattern>
 
             <!-- keep 90 days' worth of history capped at 3GB total size -->
             <maxHistory>90</maxHistory>
