@@ -1,10 +1,8 @@
 # Writing prefixed commands
 
-Once you have setup the framework, and decided where your command package is, you can start making any kind of commands, including prefixed commands, regex based prefixed commands and slash commands
-
 ## A few keywords
 
-* `Command` - The class which should be inherited by every (regex)prefixed command
+* `TextCommand` - The class which should be inherited by every (regex) prefixed command
 * `BContext` - The BotCommands context, it can help you get the `JDA` instance, check if someone is a bot (co)owner, get the default embeds, add/remove filters and much more
 * `CommandEvent` - The event object received when a command is used, it extends `GuildMessageReceivedEvent` and provides more functions to help parsing the command arguments
   * `#hasNext(Class<T>)`, `#peekArgument(Class<T>)` and `#nextArgument(Class<T>)` accepts classes such as strings and mentionables (user/member/text channel/role)
@@ -13,31 +11,52 @@ Once you have setup the framework, and decided where your command package is, yo
 * `@RequireOwner` - Makes a command usable only by bot (co)owners
 
 ## Making a prefixed command
-To make a valid prefixed command, you need to extend Command - which also gives you a constructor with a `BContext` parameter, and annotate your class with [@JdaCommand](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/prefixed/annotation/JdaCommand.java)
+To make a valid prefixed command, you need to extend `TextCommand` and to have methods which are annotated with `@JDATextCommand`
 
-You can then override the `#execute(CommandEvent)` method and put your code in
+There's attributes that are inheritable - so you can place them on the class instead of the individual methods, such as:
+* Category
+* Description
+* Bot / User permission
+
+### Regex based commands
+
+* These commands have their method signature translated to a regex on runtime, it then converts the groups into your method parameters automatically
+* Their parameters needs to be annotated with @TextOption
+* The commands can have a parsing order if you specify it in the command annotation
 
 Example:
 ```java
-package com.freya02.bot.commands;
-
-import com.freya02.botcommands.BContext;
-import com.freya02.botcommands.prefixed.Command;
-import com.freya02.botcommands.prefixed.CommandEvent;
-import com.freya02.botcommands.prefixed.annotation.JdaCommand;
-
-@JdaCommand(
-		name = "ping",
-		description = "Pong !",
-		category = "Misc"
-)
-public class Ping extends Command {
-	public Ping(BContext context) {
-		super(context);
+@CommandMarker //No unused warnings
+@Category("Utils")
+@Description("Gives information about an entity")
+public class Info extends TextCommand {
+	//Specifying the order makes it so methods have priorities, this is useful in this command because TextChannel, Role and Guild might have the same ids
+	// (example: @everyone, the first text channel created and the guild has the same id)
+	@JDATextCommand(name = "info", order = 1) //Method to be checked first
+	public void exec(BaseCommandEvent event,
+	                 @TextOption Member member) { //@TextOption is mandatory on parameters that have to be parsed
+		//Show member info
 	}
 
-	@Override
-	protected void execute(CommandEvent event) {
+	@JDATextCommand(name = "info", order = 2)
+	public void exec(BaseCommandEvent event, @TextOption User user) {
+		//Show user info
+	}
+}
+```
+
+### Fallback commands
+
+If none of the regex patterns matched, if this method exists then it's going to get called, otherwise, help content is shown
+
+Example:
+```java
+@CommandMarker //No unused warnings
+@Category("Utils")
+@Description("Gives the ping of the bot")
+public class Ping extends TextCommand {
+	@JDATextCommand(name = "ping")
+	public void exec(CommandEvent event) { //Fallback CommandEvent
 		final long gatewayPing = event.getJDA().getGatewayPing();
 		event.getJDA().getRestPing()
 				.queue(l -> event.replyFormat("Gateway ping: **%d ms**\nRest ping: **%d ms**", gatewayPing, l).queue());
