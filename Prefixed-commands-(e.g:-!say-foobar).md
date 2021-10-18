@@ -24,6 +24,11 @@ There's attributes that are inheritable - so you can place them on the class ins
 * Their parameters needs to be annotated with @TextOption
 * The commands can have a parsing order if you specify it in the command annotation
 
+Be aware:
+* The order of the methods might be important, only the first method which matches the regex is ran
+* Changing the order of the methods at a source code level is not reliable, **to fix this, specify the `order` value in the `@JDATextCommand` annotation on each method**
+* **Strings are a common way of making these commands not work correctly, depending on how many there are and where they are placed in your parameters**, the framework will throw at startup if a command is "too complex"
+
 Example:
 ```java
 @CommandMarker //No unused warnings
