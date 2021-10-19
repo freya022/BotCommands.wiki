@@ -14,8 +14,8 @@ A slash command is similar to a regex prefixed command - You extend `Application
 
 Your method has to:
 * Be public
-* Have [SlashEvent](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/SlashEvent.java) or [GuildSlashEvent](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/GuildSlashEvent.java) (for guild-only slash commands, if not specified explicitly, a slash command is guild-only) as first parameter
-* Be annotated [@JdaSlashCommand](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/slash/annotations/JdaSlashCommand.java)
+* Have `GuildSlashEvent` (for guild-only slash commands, if not specified explicitly, a slash command is guild-only) as first parameter, or a `GlobalSlashEvent` for global commands
+* Be annotated `@JDASlashCommand`
 
 ## Examples
 <details>
