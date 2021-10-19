@@ -89,18 +89,18 @@ Suppose you have a slash command `info`:
 ```java
 public class SlashInfo extends ApplicationCommand {
 	@JDASlashCommand(name = "info", subcommand = "user")
-	public void userInfo(GuildSlashEvent event) {
-		//...
+	public void userInfo(GuildSlashEvent event, @AppOption User user) {
+		event.reply("User: " + user).queue();
 	}
 
 	@JDASlashCommand(name = "info", subcommand = "channel")
-	public void channelInfo(GuildSlashEvent event) {
-		//...
+	public void channelInfo(GuildSlashEvent event, @AppOption TextChannel channel) {
+		event.reply("Channel: " + channel).queue();
 	}
 
 	@JDASlashCommand(name = "info", subcommand = "role")
-	public void roleInfo(GuildSlashEvent event) {
-		//...
+	public void roleInfo(GuildSlashEvent event, @AppOption Role role) {
+		event.reply("Role: " + role).queue();
 	}
 }
 ```
@@ -179,13 +179,12 @@ Lets say a Guild moderator decides to enable the /info command in his Guild, you
 ```java
 @Category("Moderation")
 @UserPermissions(Permission.MANAGE_ROLES)
-@BotPermissions(Permission.MANAGE_ROLES)
 public class EnableInfoCommand extends TextCommand {
 	@JDATextCommand(
 			name = "enableinfocommand",
 			description = "Enables the /info command"
 	)
-	protected void execute(CommandEvent event) {
+	public void execute(CommandEvent event) {
 		if (event.getMember().canInteract(event.getGuild().getSelfMember())) {
 			final BasicSettingsProvider settingsProvider = (BasicSettingsProvider) event.getContext().getSettingsProvider();
 
