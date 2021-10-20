@@ -1,39 +1,51 @@
-The reason why your commands with method signatures like `public void kick(GuildSlashEvent event, User user, String reason)` works is because there are default [parameter resolvers](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/parameters/UserResolver.java), they're registered automatically when [ParameterResolvers](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/parameters/ParameterResolvers.java) is loaded. They can resolve regex command parameters / slash command parameters and also button parameters
+The reason why your commands with method signatures like `public void kick(GuildSlashEvent event, @AppOption User user, @AppOption String reason)` works is because there are default parameter resolvers, they're registered automatically when ParameterResolvers is loaded. They can resolve regex command parameters / application command parameters and also button parameters
 
-# Creating a new ParameterResolver
+# Creating a new `ParameterResolver`
 To create a new parameter resolver, you have the following steps:
 * Create a new class
-* Make it extend [ParameterResolver](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/parameters/ParameterResolver.java)
+* Make it extend `ParameterResolver`
 * Use the `super` constructor to indicate the type of the resolved object
-* Implement one or more of these interfaces:
-  * [RegexParameterResolver](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/parameters/RegexParameterResolver.java) for regex commands parameters
-  * [SlashParameterResolver](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/parameters/SlashParameterResolver.java) for slash commands parameters
-  * [ButtonParameterResolver](https://github.com/freya022/BotCommands/blob/master/src/main/java/com/freya02/botcommands/parameters/ButtonParameterResolver.java) for button handlers parameters
-* Register the resolver with ParameterResolvers#register - Make sure to do it before using CommandsBuilder
+* Implement one or more of these interfaces described in `ParameterResolver`
+* Register the resolver with ExtensionsBuilder#registerParameterResolver
 
-## Example - How to add a ParameterResolver
+## Example - How to add a `ParameterResolver`
 
 ```java
 //Create the resolver
-class DateTimeResolver extends ParameterResolver implements SlashParameterResolver {
-	public DateTimeResolver() {
-		super(LocalDateTime.class);
+public class TimestampResolver extends ParameterResolver implements SlashParameterResolver {
+	public TimestampResolver() {
+		super(Timestamp.class);
 	}
 
 	@Override
-	public Object resolve(SlashCommandEvent event, OptionMapping optionData) {
-		return LocalDateTime.ofEpochSecond(optionData.getAsLong(), 0, ZoneOffset.UTC);
+	public Object resolve(SlashCommandEvent event, OptionMapping optionMapping) {
+		final Matcher timestampMatcher = MARKDOWN.matcher(optionMapping.getAsString());
+		if (!timestampMatcher.find()) return null; //Avoid expensive exceptions from JDA
+
+		final String format = timestampMatcher.group("style");
+		final long time = Long.parseLong(timestampMatcher.group("time"));
+		return (format == null ? DEFAULT : fromStyle(format)).atTimestamp(time);
 	}
-}
-
-//Register it - Be sure to do it before using CommandsBuilder !
-ParameterResolvers.register(new DateTimeResolver());
-
-//You can now create commands like these
-public void execute(SlashEvent event, LocalDateTime time) {
-	System.out.println("time = " + time);
 }
 ```
 
-## Limitations
-You cannot register additional parameter resolvers for regex commands
+### Registering the parameter resolver
+
+```java
+CommandsBuilder.newBuilder()
+	.extensionsBuilder(extensionsBuilder ->
+			extensionsBuilder.registerParameterResolver(new TimestampResolver())
+	)
+	.build(jda, "com.freya02.bot.wiki.paramresolver.commands");
+```
+
+### Using these parameters
+
+```java
+public class SlashParamResolverTest extends ApplicationCommand {
+	@JDASlashCommand(name = "paramres")
+	public void run(GuildSlashEvent event, @AppOption Timestamp timestamp) {
+		event.reply("Your timestamp as relative: " + TimeFormat.RELATIVE.format(timestamp.getTimestamp())).queue();
+	}
+}
+```
