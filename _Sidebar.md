@@ -11,7 +11,7 @@
 ### Registered classes
 * [Conditional instancing]()
 * [Constructor injection](https://github.com/freya022/BotCommands/wiki/Constructor-injection)
-* [Field injection]()
+* [Field injection](https://github.com/freya022/BotCommands/wiki/Field-injection)
 * [Instance suppliers]()
 * [Class search paths]()
 
