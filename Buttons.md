@@ -11,7 +11,7 @@ You can then use the `Components` class methods such as `Components#primaryButto
 
 ## How to listen to button clicks
 
-You have to make a method annotated with `@JdaButtonListener` and have their first parameter be a `ButtonEvent`
+You have to make a method annotated with `@JDAButtonListener` and have their first parameter be a `ButtonEvent`
 
 Example:
 ```java
