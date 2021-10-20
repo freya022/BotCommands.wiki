@@ -9,11 +9,11 @@ You can then use the `Components` class methods such as `Components#selectionMen
 
 ## How to listen to selection events
 
-You have to make a method annotated with `@JdaSelectionMenuListener` and have their first parameter be a `SelectionEvent`
+You have to make a method annotated with `@JDASelectionMenuListener` and have their first parameter be a `SelectionEvent`
 
 Example:
 ```java
-@JdaSelectionMenuListener(name = "test")
+@JDASelectionMenuListener(name = "test")
 public void testSelectionMenuListener(SelectionEvent event) {
 	event.reply("test: " + event.getValues()).setEphemeral(true).queue();
 }
