@@ -1,7 +1,7 @@
 ### Commands
 * [Prefixed commands](https://github.com/freya022/BotCommands/wiki/Prefixed-commands)
 * [Slash commands](https://github.com/freya022/BotCommands/wiki/Slash-commands)
-* [Context menu commands]()
+* [Context menu commands](https://github.com/freya022/BotCommands/wiki/Context-menu-commands)
 
 ### Components (Buttons / Selection menus)
 * [The Components API](https://github.com/freya022/BotCommands/wiki/The-Components-API)
