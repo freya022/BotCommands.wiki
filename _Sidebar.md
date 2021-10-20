@@ -1,6 +1,6 @@
 ### Commands
-* [Prefixed commands (e.g: `!say foobar`)](https://github.com/freya022/BotCommands/wiki/Prefixed-commands-(e.g:-!say-foobar))
-* [Slash commands (e.g: `/say foobar`)](https://github.com/freya022/BotCommands/wiki/Slash-commands-(e.g:--say-foobar))
+* [Prefixed commands](https://github.com/freya022/BotCommands/wiki/Prefixed-commands)
+* [Slash commands](https://github.com/freya022/BotCommands/wiki/Slash-commands)
 * [Context menu commands]()
 
 ### Components (Buttons / Selection menus)
