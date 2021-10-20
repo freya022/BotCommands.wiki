@@ -15,7 +15,7 @@ You have to make a method annotated with `@JdaButtonListener` and have their fir
 
 Example:
 ```java
-@JdaButtonListener(name = "test")
+@JDAButtonListener(name = "test")
 public void testButtonListener(ButtonEvent event) {
 	event.reply("test").setEphemeral(true).queue();
 }
