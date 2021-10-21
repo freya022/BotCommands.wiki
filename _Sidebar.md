@@ -16,7 +16,7 @@
 * [Class search paths]()
 
 ### Extensions
-* [The Event Waiter]()
+* [The Event Waiter](https://github.com/freya022/BotCommands/wiki/The-event-waiter)
 * [Creating parameter resolvers](https://github.com/freya022/BotCommands/wiki/Creating-parameter-resolvers)
 * [Guild-specific prefixes]()
 #### Guild-specific slash commands runtime changes
