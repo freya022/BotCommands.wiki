@@ -12,7 +12,7 @@
 * [Conditional instancing]()
 * [Constructor injection](https://github.com/freya022/BotCommands/wiki/Constructor-injection)
 * [Field injection](https://github.com/freya022/BotCommands/wiki/Field-injection)
-* [Instance suppliers]()
+* [Instance suppliers](https://github.com/freya022/BotCommands/wiki/Instance-suppliers)
 * [Class search paths]()
 
 ### Extensions
