@@ -2,7 +2,7 @@
 
 For an introduction about buttons, you can check out [buttons on JDA's wiki](https://github.com/DV8FromTheWorld/JDA/wiki/Interactions#buttons)
 
-# How can i use them ?
+# How can I use them ?
 You'll first need to have some experience using [JDA's buttons](https://github.com/DV8FromTheWorld/JDA/wiki/Interactions#buttons) directly
 
 You will need to have your `ComponentManager` set up in order to use the Components API, which is where the buttons are created.

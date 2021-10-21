@@ -10,11 +10,11 @@ For the default component manager, you will need a database, you *will not* be a
 
 **I also highly recommend you use a library capable of pooling SQL connections** such as [HikariCP](https://github.com/brettwooldridge/HikariCP), which will greatly reduce the time to process interactions / components
 
-## Components features
+## Discord components features
 There are two types of components:
 
 * Persistent components: These are used when you may need to run a method even after your bot is restarted
-* Lambda components: These are used when you need a command's context (such as captured variables) using lambdas, **however these does not survive bot restarts**
+* Lambda components: These are used when you need a command's context (such as captured variables) using lambdas, **however this does not survive bot restarts**
 
 Both types supports properties such as:
 * One-use-ness (Component is deleted from the component manager when all conditions are met and the linked code is executed)

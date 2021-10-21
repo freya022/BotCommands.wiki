@@ -4,9 +4,9 @@
 
 * `TextCommand` - The class which should be inherited by every (regex) prefixed command
 * `BContext` - The BotCommands context, it can help you get the `JDA` instance, check if someone is a bot (co)owner, get the default embeds, add/remove filters and much more
-* `CommandEvent` - The event object received when a command is used, it extends `GuildMessageReceivedEvent` and provides more functions to help parsing the command arguments
-  * `#hasNext(Class<T>)`, `#peekArgument(Class<T>)` and `#nextArgument(Class<T>)` accepts classes such as strings and mentionables (user/member/text channel/role)
-  * #resolveNext(Class<?>...) tries to resolve mentionables either from the full mention or from just a given ID, throwing an exception if it is not resolvable
+* `CommandEvent` - The event object received when a command is used, it extends `GuildMessageReceivedEvent` and provides more functions to help parse the command arguments
+  * `#hasNext(Class<T>)`, `#peekArgument(Class<T>)` and `#nextArgument(Class<T>)` accepts classes such as strings and mentionables (user / member / text channel / role)
+  * `#resolveNext(Class<?>...)` tries to resolve mentionables either from the full mention or from just a given ID, throwing an exception if it is not resolvable
 * `@Hidden` - Hides a command from help content and from being used by non-owners
 * `@RequireOwner` - Makes a command usable only by bot (co)owners
 
@@ -21,11 +21,11 @@ There's attributes that are inheritable - so you can place them on the class ins
 ### Regex based commands
 
 * These commands have their method signature translated to a regex on runtime, it then converts the groups into your method parameters automatically
-* Their parameters needs to be annotated with @TextOption
+* Their parameters need to be annotated with @TextOption
 * The commands can have a parsing order if you specify it in the command annotation
 
 Be aware:
-* The order of the methods might be important, only the first method which matches the regex is ran
+* The order of the methods might be important, only the first method which matches the regex is run
 * Changing the order of the methods at a source code level is not reliable, **to fix this, specify the `order` value in the `@JDATextCommand` annotation on each method**
 * **Strings are a common way of making these commands not work correctly, depending on how many there are and where they are placed in your parameters**, the framework will throw at startup if a command is "too complex"
 

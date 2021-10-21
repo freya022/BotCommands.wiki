@@ -1,6 +1,6 @@
 # Writing slash commands
 
-Slash commands are the new way of defining commands, even though Discord provides limitations about them, we do have some advantages such as auto completion and easier parsing - things that regular commands can't do, unless you use a argument style like `-option=value`
+Slash commands are the new way of defining commands, even though Discord provides limitations about them, we do have some advantages such as auto-completion and easier parsing - things that regular commands can't do, unless you use an argument style like `-option=value`
 
 ## A few keywords
 
@@ -171,7 +171,7 @@ builder
 
 ## Updating existing commands on the fly
 
-Lets say a Guild moderator decides to enable the /info command in his Guild, you would need to take your `BasicSettingsProvider` (from `BContext#getSettingsProvider`), cast it to your class and then use a method to remove the command from the Guild's blacklist, then finally call `BContext#tryUpdateGuildCommands` to update the commands and the slash commands local cache
+Let's say a Guild moderator decides to enable the /info command in his Guild, you would need to take your `BasicSettingsProvider` (from `BContext#getSettingsProvider`), cast it to your class and then use a method to remove the command from the Guild's blacklist, then finally call `BContext#tryUpdateGuildCommands` to update the commands and the slash commands local cache
 
 <details>
 <summary>How to enable back the command and update the slash commands list - Using a regular command</summary>
