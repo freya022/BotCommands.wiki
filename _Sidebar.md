@@ -18,7 +18,7 @@
 ### Extensions
 * [The Event Waiter](https://github.com/freya022/BotCommands/wiki/The-event-waiter)
 * [Creating parameter resolvers](https://github.com/freya022/BotCommands/wiki/Creating-parameter-resolvers)
-* [Guild-specific prefixes]()
+* [Guild-specific prefixes](https://github.com/freya022/BotCommands/wiki/Prefixed-commands#adding-alternative-prefixes)
 
 ### Guild-specific application commands runtime changes
 * [Application commands - Updating available commands](https://github.com/freya022/BotCommands/wiki/Slash-commands#adding-or-removing-application-commands-from-certain-guilds)
