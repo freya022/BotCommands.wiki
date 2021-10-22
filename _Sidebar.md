@@ -21,8 +21,8 @@
 * [Guild-specific prefixes]()
 
 ### Guild-specific application commands runtime changes
-* [Updating available application commands](https://github.com/freya022/BotCommands/wiki/Slash-commands#adding-or-removing-application-commands-from-certain-guilds)
-* [Updating privileges (User/Role whitelist/blacklist)]()
-* [Slash commands - Updating option choices]()
+* [Application commands - Updating available commands](https://github.com/freya022/BotCommands/wiki/Slash-commands#adding-or-removing-application-commands-from-certain-guilds)
+* [Application commands - Updating privileges (User/Role whitelist/blacklist)](https://github.com/freya022/BotCommands/wiki/Application-commands---Updating-privileges)
+* [Slash commands - Updating option choices](https://github.com/freya022/BotCommands/wiki/Slash-commands---Updating-option-choices)
 
 ### [Logging](https://github.com/freya022/BotCommands/wiki/Logging)
