@@ -1,4 +1,4 @@
-#Slash commands - Updating option choices
+# Slash commands - Updating option choices
 
 See [here](https://github.com/freya022/BotCommands/wiki/Slash-commands#examples) 
 the example on how to add predefined choices to your slash commands
