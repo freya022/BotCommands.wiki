@@ -68,3 +68,23 @@ public class Ping extends TextCommand {
 	}
 }
 ```
+
+## Adding alternative prefixes
+
+You can add alternative prefixes if you have a `SettingsProvider` such as:
+
+```java
+public class PrefixSettingsProvider implements SettingsProvider {
+	@Override
+	@Nullable
+	public List<String> getPrefixes(@NotNull Guild guild) {
+		if (guild.getIdLong() == 722891685755093072L) {
+			return List.of("^"); //Only the prefix "^" will be used for the guild ID above
+		}
+
+		return SettingsProvider.super.getPrefixes(guild);
+	}
+}
+```
+
+You can then register your `SettingsProvider` by adding `#setSettingsProvider(new PrefixSettingsProvider())` to your CommandsBuilder chain
