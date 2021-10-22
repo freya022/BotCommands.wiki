@@ -19,9 +19,10 @@
 * [The Event Waiter](https://github.com/freya022/BotCommands/wiki/The-event-waiter)
 * [Creating parameter resolvers](https://github.com/freya022/BotCommands/wiki/Creating-parameter-resolvers)
 * [Guild-specific prefixes]()
-#### Guild-specific slash commands runtime changes
+
+### Guild-specific application commands runtime changes
 * [Updating available commands]()
-* [Updating option choices]()
 * [Updating privileges (User/Role whitelist/blacklist)]()
+* [Slash commands - Updating option choices]()
 
 ### [Logging](https://github.com/freya022/BotCommands/wiki/Logging)
