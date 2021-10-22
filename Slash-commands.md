@@ -76,7 +76,7 @@ public class SlashSay extends ApplicationCommand {
 ```
 </details>
 
-## Adding or removing slash commands from certain Guilds
+## Adding or removing *application* commands from certain Guilds
 
 You can specify which application commands are available on a per-guild basis by using a `SettingsProvider`
 
