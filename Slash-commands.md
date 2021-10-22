@@ -76,9 +76,9 @@ public class SlashSay extends ApplicationCommand {
 ```
 </details>
 
-## Adding command privileges / Add or remove slash commands from certain Guilds
+## Adding or removing slash commands from certain Guilds
 
-You can specify user / role whitelists and blacklists (using JDA's `CommandPrivilege`s and which application commands are available on a per-guild basis by using a `SettingsProvider`
+You can specify which application commands are available on a per-guild basis by using a `SettingsProvider`
 
 You do need to set the `SettingsProvider` with `CommandsBuilder#setSettingsProvider`
 
