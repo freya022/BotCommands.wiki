@@ -47,15 +47,15 @@ You can add this in your `configuration` tag:
 ### Java
 You can add this in your `build.gradle`:
 ```gradle
-compilerArgs += '-parameters'
+compileJava {
+    compilerArgs += '-parameters'
+}
 ```
 
 ### Kotlin
 You can add this in your `build.gradle`:
 ```gradle
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-    kotlinOptions {
-        freeCompilerArgs += '-java-parameters' 
-    }
+compileKotlin {
+    kotlinOptions.javaParameters = true
 }
 ```
