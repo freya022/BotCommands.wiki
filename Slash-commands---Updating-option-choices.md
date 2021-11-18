@@ -6,7 +6,7 @@ the example on how to add predefined choices to your slash commands
 You can also change the `GuildApplicationSettings#getOptionChoices` to provide dynamic values, 
 for example if you have a command that adds choices,
 you would add the choice to the list and then call 
-`BContext#tryUpdateGuildCommands` to update the application commands with the new choices
+`BContext#scheduleApplicationCommandsUpdate` to update the application commands with the new choices
 
 ### Example - How to make a dynamic choice list, having a command to add choices
 
@@ -43,7 +43,7 @@ public class SlashChoices extends ApplicationCommand {
 		valueList.add(new SlashCommand.Choice(name, value));
 
 		try {
-			event.getContext().tryUpdateGuildCommands(List.of(event.getGuild()));
+			event.getContext().scheduleApplicationCommandsUpdate(List.of(event.getGuild()));
 
 			event.getHook().sendMessage("Choice added successfully").queue();
 		} catch (IOException e) {

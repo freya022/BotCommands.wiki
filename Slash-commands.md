@@ -146,7 +146,7 @@ public class BasicSettingsProvider implements SettingsProvider {
 		getBlacklist(guild).remove(commandName); //Removes the command from the blacklist
 
 		try {
-			context.tryUpdateGuildCommands(Collections.singleton(guild));
+			context.scheduleApplicationCommandsUpdate(Collections.singleton(guild));
 		} catch (IOException e) { //Should not happen unless it can't write the cached commands on the disk
 			LOGGER.error("An error occurred while updating guild commands manually", e);
 		}
@@ -171,7 +171,7 @@ builder
 
 ## Updating existing commands on the fly
 
-Let's say a Guild moderator decides to enable the /info command in his Guild, you would need to take your `BasicSettingsProvider` (from `BContext#getSettingsProvider`), cast it to your class and then use a method to remove the command from the Guild's blacklist, then finally call `BContext#tryUpdateGuildCommands` to update the commands and the slash commands local cache
+Let's say a Guild moderator decides to enable the /info command in his Guild, you would need to take your `BasicSettingsProvider` (from `BContext#getSettingsProvider`), cast it to your class and then use a method to remove the command from the Guild's blacklist, then finally call `BContext#scheduleApplicationCommandsUpdate` to update the commands and the slash commands local cache
 
 <details>
 <summary>How to enable back the command and update the slash commands list - Using a regular command</summary>
