@@ -4,6 +4,12 @@ Conditional instancing lets you enable classes (they may be commands, component 
 
 The predicate is called when the class is trying to get instantiated, if the predicate returns false, the class will not be instantiated (so the constructor won't run)
 
+## Requirements
+
+* The method must be public and static
+* It must return a boolean
+* It does not accept any arguments
+
 ### Example
 
 Suppose you have a `/windows` command that only works on Windows, and a `/linux` command that only works on Linux
