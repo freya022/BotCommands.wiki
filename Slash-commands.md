@@ -50,12 +50,12 @@ public class SlashSay extends ApplicationCommand {
 	// so it won't interfere with other commands
 	@Override
 	@NotNull
-	public List<SlashCommand.Choice> getOptionChoices(@Nullable Guild guild, @NotNull CommandPath commandPath, int optionIndex) {
+	public List<Command.Choice> getOptionChoices(@Nullable Guild guild, @NotNull CommandPath commandPath, int optionIndex) {
 		if (optionIndex == 0) { //First option
 			return List.of(
 					//Only choices here are "Hi" and "Hello" and gets "translated" to their respective values
-					new SlashCommand.Choice("Hi", "Greetings, comrad"),
-					new SlashCommand.Choice("Hello", "Oy")
+					new Command.Choice("Hi", "Greetings, comrad"),
+					new Command.Choice("Hello", "Oy")
 			);
 		}
 
@@ -68,8 +68,8 @@ public class SlashSay extends ApplicationCommand {
 			description = "Says what you type"
 	)
 	public void say(GuildSlashEvent event,
-                    //Option name is by default the parameter name
-                    @AppOption(description = "What you want to say") String text) {
+	                //Option name is by default the parameter name
+	                @AppOption(description = "What you want to say") String text) {
 		event.reply("Your choice: " + text).queue();
 	}
 }

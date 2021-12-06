@@ -18,7 +18,7 @@ public class TimestampResolver extends ParameterResolver implements SlashParamet
 	}
 
 	@Override
-	public Object resolve(SlashCommandEvent event, OptionMapping optionMapping) {
+	public Object resolve(CommandPayload event, OptionMapping optionMapping) {
 		final Matcher timestampMatcher = MARKDOWN.matcher(optionMapping.getAsString());
 		if (!timestampMatcher.find()) return null; //Avoid expensive exceptions from JDA
 

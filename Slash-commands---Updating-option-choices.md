@@ -14,11 +14,11 @@ you would add the choice to the list and then call
 public class SlashChoices extends ApplicationCommand {
 	private static final Logger LOGGER = Logging.getLogger();
 
-	private final List<SlashCommand.Choice> valueList = new ArrayList<>();
+	private final List<Command.Choice> valueList = new ArrayList<>();
 
 	@Override
 	@NotNull
-	public List<SlashCommand.Choice> getOptionChoices(@Nullable Guild guild, @NotNull CommandPath commandPath, int optionIndex) {
+	public List<Command.Choice> getOptionChoices(@Nullable Guild guild, @NotNull CommandPath commandPath, int optionIndex) {
 		if (optionIndex == 0) {
 			return valueList;
 		}
@@ -36,21 +36,15 @@ public class SlashChoices extends ApplicationCommand {
 
 	@JDASlashCommand(name = "choices", subcommand = "add")
 	public void addChoice(GuildSlashEvent event,
-	                   @AppOption(description = "The name of the choice") String name,
-	                   @AppOption(description = "The value of the choice") String value) {
+	                      @AppOption(description = "The name of the choice") String name,
+	                      @AppOption(description = "The value of the choice") String value) {
 		event.deferReply(true).queue();
 
-		valueList.add(new SlashCommand.Choice(name, value));
+		valueList.add(new Command.Choice(name, value));
 
-		try {
-			event.getContext().scheduleApplicationCommandsUpdate(List.of(event.getGuild()));
+		event.getContext().scheduleApplicationCommandsUpdate(event.getGuild(), false);
 
-			event.getHook().sendMessage("Choice added successfully").queue();
-		} catch (IOException e) {
-			LOGGER.error("Unable to update guild commands", e);
-
-			event.getHook().sendMessage("Could not add the choice").queue();
-		}
+		event.getHook().sendMessage("Choice added successfully").queue();
 	}
 }
 ```
