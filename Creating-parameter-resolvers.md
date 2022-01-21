@@ -18,13 +18,19 @@ public class TimestampResolver extends ParameterResolver implements SlashParamet
 	}
 
 	@Override
-	public Object resolve(CommandPayload event, OptionMapping optionMapping) {
+	public Object resolve(@NotNull BContext context, @NotNull SlashCommandInfo info, @NotNull CommandInteractionPayload event, @NotNull OptionMapping optionMapping) {
 		final Matcher timestampMatcher = MARKDOWN.matcher(optionMapping.getAsString());
 		if (!timestampMatcher.find()) return null; //Avoid expensive exceptions from JDA
 
 		final String format = timestampMatcher.group("style");
 		final long time = Long.parseLong(timestampMatcher.group("time"));
 		return (format == null ? DEFAULT : fromStyle(format)).atTimestamp(time);
+	}
+
+	@Override
+	@NotNull
+	public OptionType getOptionType() {
+		return OptionType.STRING;
 	}
 }
 ```

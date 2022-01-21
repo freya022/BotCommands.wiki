@@ -145,11 +145,8 @@ public class BasicSettingsProvider implements SettingsProvider {
 	public void addCommand(Guild guild, String commandName) {
 		getBlacklist(guild).remove(commandName); //Removes the command from the blacklist
 
-		try {
-			context.scheduleApplicationCommandsUpdate(Collections.singleton(guild));
-		} catch (IOException e) { //Should not happen unless it can't write the cached commands on the disk
-			LOGGER.error("An error occurred while updating guild commands manually", e);
-		}
+		//You should handle the exceptions inside the completable future, in case an error occurred
+		context.scheduleApplicationCommandsUpdate(guild, false, false);
 	}
 }
 ```
