@@ -1,1 +1,1 @@
-# Wiki has been moved to https://freya022.github.io/BotCommands-Wiki/
+# Wiki has been moved to https://freya022.github.io/BotCommands/
