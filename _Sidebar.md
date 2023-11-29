@@ -1,1 +1,1 @@
-[Migrated to Github Pages](https://freya022.github.io/BotCommands-Wiki/)
+[Migrated to Github Pages](https://freya022.github.io/BotCommands/)
