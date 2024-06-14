@@ -1,1 +1,1 @@
-# Wiki has been moved to https://freya022.github.io/BotCommands/3.X/using-botcommands/dependency-injection/
+# Migrated to https://freya022.github.io/BotCommands/3.X/using-botcommands/dependency-injection/
